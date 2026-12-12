@@ -5,6 +5,7 @@ export type PracticePageConfig = {
   description: string;
   section: "all" | "core" | "type-i" | "type-ii" | "type-iii";
   questionLimit?: number;
+  updated?: string;
   examMode?: boolean;
   coverage: string[];
 };
@@ -31,8 +32,9 @@ export const practicePages: PracticePageConfig[] = [
   {
     path: "/epa-608-type-1-practice-test",
     eyebrow: "EPA 608 section practice",
-    title: "EPA 608 Type I Practice Test",
-    description: "Review small-appliance definitions, system-dependent recovery, access fittings, and recovery requirements.",
+    title: "EPA 608 Type 1 Practice Test – 25 Questions With Answers",
+    updated: "2026-12-12",
+    description: "Practice 25 EPA 608 Type I questions on small appliances. Get an explanation after each answer and retry missed questions without an account.",
     section: "type-i",
     questionLimit: 25,
     coverage: ["Small appliances", "Passive recovery", "Access fittings", "Recovery percentages"],

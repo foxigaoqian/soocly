@@ -37,7 +37,7 @@ export function PracticePage({ config }: { config: PracticePageConfig }) {
         isAccessibleForFree: true,
         inLanguage: "en-US",
         provider: { "@id": "https://soocly.com/#organization" },
-        dateModified: "2026-08-25",
+        dateModified: config.updated ?? "2026-08-25",
       },
       ...(isHome ? [] : [{
         "@type": "BreadcrumbList",
@@ -74,8 +74,20 @@ export function PracticePage({ config }: { config: PracticePageConfig }) {
       <section className="container content-section">
         <div className="content-main">
           <p className="section-label">What this test covers</p>
-          <h2>Focused practice, organized by exam objective</h2>
-          <p>These original questions follow the EPA&apos;s published Section 608 topic outline. Each explanation links to the primary EPA page used for source checking. They are not copied official exam questions.</p>
+          {config.section === "type-i" ? (
+            <>
+              <h2>Which appliances qualify for EPA 608 Type I?</h2>
+              <p>Check two facts together. Was the appliance fully made, charged and hermetically sealed at the factory? Does it hold 5 pounds of refrigerant or less? Both conditions matter under the <a href="https://www.epa.gov/section608/definitions-section-608-terms">EPA definition of a small appliance</a>.</p>
+              <p>Compare two examples. A factory-sealed window air conditioner charged at the factory with exactly 5 pounds can qualify. A split system assembled and charged on site with only 4 pounds fails the factory condition.</p>
+              <p>If you missed a classification question, review the <Link href="/epa-608-type-1-study-guide">Type I study guide</Link>. For a percentage question, compare the <Link href="/epa-608-recovery-requirements">80% and 90% recovery cases</Link>. Practice the <Link href="/epa-608-core-practice-test">Core section</Link> separately.</p>
+              <p>These are original practice questions. Each explanation links to a source for further review.</p>
+            </>
+          ) : (
+            <>
+              <h2>Focused practice, organized by exam objective</h2>
+              <p>These original questions follow the EPA&apos;s published Section 608 topic outline. Each explanation links to the primary EPA page used for source checking. They are not copied official exam questions.</p>
+            </>
+          )}
           <ul className="coverage-list">{config.coverage.map((item) => <li key={item}>{item}</li>)}</ul>
         </div>
         <aside className="review-notice">
