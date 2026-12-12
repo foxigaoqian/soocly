@@ -59,6 +59,10 @@ export const officialSources = {
     label: "EPA Section 608 recordkeeping and reporting requirements",
     url: "https://www.epa.gov/section608/recordkeeping-and-reporting-requirements-stationary-refrigeration",
   },
+  recoveryRule: {
+    label: "40 CFR § 82.156(b) and (e) — small appliances and system-dependent equipment",
+    url: "https://www.ecfr.gov/current/title-40/section-82.156",
+  },
   certificationRule: {
     label: "40 CFR Part 82, Subpart F, Appendix D",
     url: "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F",
@@ -78,6 +82,8 @@ export type ResourceFaq = {
 };
 
 export type ResourcePageConfig = {
+  updated?: string;
+  practiceLinks?: { href: string; label: string }[];
   path: string;
   eyebrow: string;
   title: string;
@@ -133,23 +139,33 @@ export const resourcePages: Record<string, ResourcePageConfig> = {
   score: {
     path: "/epa-608-exam-passing-score",
     eyebrow: "Exam structure",
-    title: "EPA 608 Passing Score and Exam Structure",
-    description: "Understand EPA 608 passing scores, Core and Type sections, Universal certification, proctored testing, and how to interpret a practice score.",
-    intro: "EPA 608 certification is section-based. Passing one strong section does not cancel a weak section, so practice results should be reviewed separately for Core, Type I, Type II, and Type III.",
+    title: "EPA 608 Passing Score: How Many Can You Miss?",
+    description: "A 25-question closed-book EPA 608 section takes 18 correct answers to pass. Check the Type I mail-in cutoff and see how Universal sections are scored.",
+    updated: "2026-12-12",
+    practiceLinks: [
+      { href: "/epa-608-core-practice-test", label: "Try the Core practice test" },
+      { href: "/epa-608-type-1-practice-test", label: "Try the Type I practice test" },
+    ],
+    intro: "You can miss 7 questions on a 25-question closed-book EPA 608 section. The cutoff is 70%, so 18 correct answers pass at 72% and 17 fall short at 68%. For a 25-question Type I mail-in section, the 84% cutoff means 21 correct answers and up to 4 missed.",
     quickFacts: [
-      { label: "Sections", value: "Core + Types I–III" },
-      { label: "Closed-book pass", value: "70% per section" },
-      { label: "Universal", value: "100 questions" },
+      { label: "Closed-book, 25 questions", value: "18 correct" },
+      { label: "Type I mail-in, 25 questions", value: "21 correct" },
+      { label: "Universal", value: "4 sections of 25" },
     ],
     sections: [
+      {
+        heading: "Does 80 out of 100 pass Universal?",
+        paragraphs: ["Check each section. A candidate with Core 23, Type I 22, Type II 17 and Type III 18 has 80 correct answers overall. Type II is still one answer short of the closed-book cutoff. Review that section and ask the testing provider about its retake policy."],
+        callout: "For a practice set of any length, multiply the question count by the required fraction and round up to a whole question. For 25 at 70%, 17.5 rounds up to 18.",
+      },
       {
         heading: "How the certification sections work",
         paragraphs: ["The federal certification-program standard requires at least 25 Core questions and at least 25 questions from each relevant technical group. A Universal test contains 100 questions: 25 Core, 25 Type I, 25 Type II, and 25 Type III."],
         bullets: ["Core: common environmental, regulatory, recovery, and safety knowledge", "Type I: small appliances", "Type II: high- and very-high-pressure appliances", "Type III: low-pressure appliances", "Universal: 25 questions from each of the four groups"],
       },
       {
-        heading: "How to use a practice score",
-        paragraphs: ["The passing score for closed-book Type I, Type II, Type III, and Universal certification is 70 percent. With 25 questions in a section, that means at least 18 correct answers. A Type I mail-in-format test uses an 84 percent passing score. A practice score is not an official result or a pass guarantee, so aim above the minimum before scheduling."],
+        heading: "What a practice score tells you",
+        paragraphs: ["Keep a separate tally for each topic. If you scored 18 out of 25 by guessing on three questions, retry those three without the answer choices before scheduling the exam. A practice score does not guarantee an official pass."],
         callout: "Check the instructions from your selected EPA-approved testing organization. Testing format and retake policies are set by the provider, not by Soocly.",
       },
       {
@@ -269,17 +285,30 @@ export const resourcePages: Record<string, ResourcePageConfig> = {
   recoveryRequirements: {
     path: "/epa-608-recovery-requirements",
     eyebrow: "Service-practice review",
-    title: "EPA 608 Recovery Requirements Explained",
-    description: "Review EPA 608 refrigerant recovery requirements, equipment dates, appliance categories, compressor condition, and evacuation tables.",
-    intro: "Recovery questions are difficult because the correct requirement depends on more than one fact. Identify the appliance category first, then check the refrigerant charge, recovery-equipment manufacture date, compressor condition, and whether the work is service, repair, or disposal.",
+    title: "EPA 608 Recovery Requirements: 80% vs. 90%",
+    description: "Which small appliances need 80% or 90% recovery? Compare compressor condition, equipment date, the 4-inch vacuum option and the 15-pound rule.",
+    updated: "2026-12-12",
+    practiceLinks: [
+      { href: "/epa-608-type-1-practice-test", label: "Practice Type I small-appliance questions" },
+      { href: "/epa-608-type-2-practice-test", label: "Practice Type II recovery questions" },
+    ],
+    intro: "For small appliances, the 90% recovery threshold applies when the compressor works and the recovery equipment was made on or after November 15, 1993. If the compressor fails or the recovery equipment predates that cutoff, the threshold is 80%. EPA also allows evacuation to 4 inches of mercury vacuum.",
     quickFacts: [
-      { label: "Start with", value: "Appliance category" },
-      { label: "Then check", value: "Date + condition" },
-      { label: "Primary table", value: "EPA evacuation levels" },
+      { label: "Working compressor, newer equipment", value: "90%" },
+      { label: "Failed compressor or older equipment", value: "80%" },
+      { label: "Alternative for small appliances", value: "4 in. Hg vacuum" },
     ],
     sections: [
-      { heading: "A repeatable way to solve recovery questions", paragraphs: ["Do not memorize a vacuum value without its conditions. Classify the equipment as a small appliance, high-pressure appliance, very-high-pressure appliance, or low-pressure appliance. Next determine whether the compressor operates, how much refrigerant the appliance contains, and whether the recovery equipment was made before or after November 15, 1993."], bullets: ["Name the appliance pressure category", "Identify the service or disposal situation", "Check the refrigerant charge and compressor condition", "Use the matching row in the current EPA evacuation table"] },
-      { heading: "Small-appliance recovery", paragraphs: ["For qualifying small appliances, the EPA service-practice requirements use recovery percentages and also provide a four-inches-of-mercury-vacuum alternative. The percentage changes with recovery-equipment date and whether the appliance compressor works."], callout: "A small appliance is factory-made, charged, and hermetically sealed with five pounds or less of refrigerant. A residential split system is not a small appliance merely because its charge is under five pounds." },
+      {
+        heading: "Which appliances qualify for the small-appliance rule?",
+        paragraphs: ["All three steps must happen at the factory. The appliance is fully manufactured, charged and hermetically sealed there, with a refrigerant charge of 5 pounds or less. A factory-sealed window air conditioner can qualify. A split system connected in the field does not qualify just because it holds 4 pounds."],
+        callout: "Practice question — A factory-sealed freezer contains 4 pounds of refrigerant. The recovery machine was made in 2020 and the freezer compressor has failed. Under the percentage option, how much must be recovered? The failed compressor puts it in the 80% group. Multiply 4 by 0.80 to get 3.2 pounds. With a working compressor, the same setup would require 3.6 pounds.",
+      },
+      {
+        heading: "When is system-dependent recovery equipment prohibited?",
+        paragraphs: ["Under 40 CFR § 82.156(e), a system-dependent unit generally cannot be used when the appliance’s full refrigerant charge exceeds 15 pounds. The exception is a pump-out unit permanently attached to that appliance."],
+        bullets: ["5 pounds is the charge ceiling in the small-appliance definition.", "15 pounds is the separate threshold for the system-dependent equipment restriction. Use full charge even if some refrigerant has leaked out."],
+      },
       { heading: "High- and low-pressure recovery", paragraphs: ["For larger appliances, required evacuation levels vary by appliance pressure class, refrigerant charge, equipment date, and repair condition. Low-pressure systems are expressed in millimeters of mercury absolute, while other table entries may use inches of mercury vacuum."], bullets: ["Recover liquid first when practical to improve speed", "Wait after reaching the target vacuum and watch for pressure rebound", "Do not mix different refrigerants in one recovery cylinder", "Follow the recovery-machine manufacturer's instructions"] },
     ],
     faqs: [
@@ -287,7 +316,7 @@ export const resourcePages: Record<string, ResourcePageConfig> = {
       { question: "Why does pressure rise after recovery stops?", answer: "Refrigerant may still be trapped as liquid or dissolved in oil. Waiting and checking for rebound helps show whether more recovery is needed." },
       { question: "Can different refrigerants share one recovery cylinder?", answer: "They should not be mixed. Cross-contamination can make identification and reclamation difficult or costly." },
     ],
-    sources: ["service", "evacuation", "definitions", "topics"],
+    sources: ["service", "recoveryRule", "evacuation", "definitions", "topics"],
     showQuestionSamples: true,
     questionTopics: ["recovery-requirements", "recovery-techniques", "recovery-equipment"],
   },

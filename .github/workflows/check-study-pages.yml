@@ -1,0 +1,46 @@
+name: Check exported study guides
+on:
+  pull_request:
+    paths:
+      - data/resources.ts
+      - app/_components/resource-page.tsx
+      - app/sitemap.ts
+      - .github/workflows/check-study-pages.yml
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Verify guide metadata and practice paths
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          import json, re
+          def page(path):
+              a = Path("out", path + ".html")
+              return (a if a.is_file() else Path("out", path, "index.html")).read_text()
+          urls = {u.findtext("{*}loc"):u.findtext("{*}lastmod") for u in ET.parse("out/sitemap.xml").getroot()}
+          for path, targets in [
+              ("epa-608-exam-passing-score", ["core", "type-1"]),
+              ("epa-608-recovery-requirements", ["type-1", "type-2"]),
+          ]:
+              html = page(path)
+              url = "https://soocly.com/" + path
+              assert html.count("<h1>") == 1 and 'href="' + url + '"' in html, path
+              article = next(obj for obj in (json.loads(v) for v in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)) if isinstance(obj, dict) and obj.get("@type") == "Article")
+              assert urls[url][:10] == article["dateModified"][:10], path
+              for target in targets:
+                  link = "epa-608-" + target + "-practice-test"
+                  assert 'href="/' + link + '"' in html and page(link), link
+          PY

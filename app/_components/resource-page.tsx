@@ -49,7 +49,7 @@ export function ResourcePage({ config }: { config: ResourcePageConfig }) {
     url: `https://soocly.com${config.path}`,
     mainEntityOfPage: `https://soocly.com${config.path}`,
     datePublished: "2026-08-24",
-    dateModified: "2026-08-25",
+    dateModified: config.updated ?? "2026-08-25",
     author: { "@id": "https://soocly.com/#organization" },
     publisher: { "@id": "https://soocly.com/#organization" },
     inLanguage: "en-US",
@@ -74,7 +74,7 @@ export function ResourcePage({ config }: { config: ResourcePageConfig }) {
           <p className="section-label">{config.eyebrow}</p>
           <h1>{config.title}</h1>
           <p>{config.intro}</p>
-          <div className="source-review-line"><strong>Published by:</strong> Soocly Prep · <strong>Source review:</strong> August 25, 2026 · U.S. EPA pages linked below</div>
+          <div className="source-review-line"><strong>Published by:</strong> Soocly Prep · <strong>Source review:</strong> {config.updated ?? "August 25, 2026"} · U.S. EPA pages linked below</div>
         </header>
 
         <dl className="resource-facts">
@@ -119,6 +119,7 @@ export function ResourcePage({ config }: { config: ResourcePageConfig }) {
           <aside className="resource-sidebar">
             <strong>Continue studying</strong>
             <nav aria-label="Related EPA 608 resources">
+              {config.practiceLinks?.map((item) => <Link href={item.href} key={item.href}>{item.label}<span aria-hidden="true">→</span></Link>)}
               {relatedLinks.filter((item) => item.href !== config.path).map((item) => <Link href={item.href} key={item.href}>{item.label}<span aria-hidden="true">→</span></Link>)}
             </nav>
             <p>Independent preparation only. Soocly is not affiliated with or endorsed by the U.S. EPA.</p>
