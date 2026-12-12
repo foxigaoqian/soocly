@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - data/resources.ts
+      - data/pages.ts
+      - app/_components/practice-page.tsx
       - app/_components/resource-page.tsx
       - app/sitemap.ts
       - .github/workflows/check-study-pages.yml
@@ -43,4 +45,12 @@ jobs:
               for target in targets:
                   link = "epa-608-" + target + "-practice-test"
                   assert 'href="/' + link + '"' in html and page(link), link
+          path = "epa-608-type-1-practice-test"
+          html = page(path)
+          assert html.count("<h1>") == 1 and "Which appliances qualify" in html
+          for target in ["epa-608-type-1-study-guide", "epa-608-core-practice-test", "epa-608-recovery-requirements"]:
+              assert 'href="/' + target + '"' in html and page(target), target
+          graphs = [json.loads(v) for v in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)]
+          quiz = next(q for g in graphs if isinstance(g, dict) for q in g.get("@graph", []) if q.get("@type") == "Quiz")
+          assert urls["https://soocly.com/"+path][:10] == quiz["dateModified"][:10]
           PY
