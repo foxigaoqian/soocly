@@ -1,0 +1,11 @@
+# Soocly Prep (soocly.com)
+
+> Free, source-checked skilled-trade certification practice tests and study guides, starting with EPA Section 608 (Core, Type I, Type II, Type III, Universal).
+
+## Key Resources
+- Home: https://soocly.com/
+- EPA 608 Study Guide: https://soocly.com/epa-608-study-guide
+- 100 Questions & Answers: https://soocly.com/epa-608-test-questions-and-answers
+- Universal Practice Test: https://soocly.com/epa-608-universal-practice-test
+- Editorial Policy: https://soocly.com/editorial-policy
+- Sitemap: https://soocly.com/sitemap.xml

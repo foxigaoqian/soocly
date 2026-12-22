@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "./_components/site-header";
 import { SiteFooter } from "./_components/site-footer";
+import { GoogleTagManager } from "./_components/google-tag-manager";
 import { serializeJsonLd } from "./_lib/json-ld";
 import "./globals.css";
 
@@ -59,22 +60,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <head>
         <meta name="google-site-verification" content="baNWw84n7BCvgepLaYGX1P3NetuGHvnf7IqPeee0JIw" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MGJJMQ79');`,
-          }}
-        />
       </head>
       <body>
-        <noscript>
-          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGJJMQ79" height="0" width="0" style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager" />
-        </noscript>
+        <GoogleTagManager />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }} />
         <SiteHeader />{children}<SiteFooter />
       </body>
