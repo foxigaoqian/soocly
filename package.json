@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "indexnow": "node scripts/ping-indexnow.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "preview": "npm run build && wrangler dev",
