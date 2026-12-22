@@ -67,6 +67,10 @@ export const officialSources = {
     label: "40 CFR Part 82, Subpart F, Appendix D",
     url: "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F",
   },
+  aimAct: {
+    label: "U.S. EPA AIM Act HFC phasedown & technology transitions",
+    url: "https://www.epa.gov/climate-hfcs-reduction/aim-act",
+  },
 } as const;
 
 export type ResourceSection = {
@@ -543,5 +547,187 @@ export const resourcePages: Record<string, ResourcePageConfig> = {
     sources: ["topics", "service", "evacuation"],
     showQuestionSamples: true,
     questionSection: "type-iii",
+  },
+  a2lRefrigerants: {
+    path: "/epa-608-a2l-refrigerants",
+    updated: "2026-12-22",
+    eyebrow: "2026 AIM Act & A2L transition",
+    title: "A2L Refrigerants & EPA 608 Guide (R-32, R-454B)",
+    description: "Does EPA 608 cover A2L refrigerants like R-32 and R-454B? Learn AIM Act 2025-2026 GWP rules, left-hand cylinder threads, red band tanks, and A2L recovery safety.",
+    intro: "As U.S. residential and light-commercial HVAC transitions away from R-410A under the AIM Act, technicians frequently ask whether an existing EPA Section 608 Universal card covers mildly flammable A2L refrigerants such as R-32 and R-454B. Here is how EPA 608 rules, ASHRAE safety classifications, and A2L field-handling requirements fit together in 2026.",
+    quickFacts: [
+      { label: "Safety class", value: "A2L (mildly flammable)" },
+      { label: "Key replacements", value: "R-32 & R-454B" },
+      { label: "Cylinder thread", value: "Left-hand (LH) + red band" },
+    ],
+    practiceLinks: [
+      { href: "/epa-608-core-practice-test", label: "Practice Core safety & regulations" },
+      { href: "/epa-608-type-2-practice-test", label: "Practice Type II high-pressure questions" },
+    ],
+    sections: [
+      {
+        heading: "Does EPA Section 608 cover A2L refrigerants?",
+        paragraphs: [
+          "Yes. Existing EPA Section 608 certifications do not expire, and EPA 608 covers regulated HFCs and HFO/HFC blends including R-32 and R-454B. You do not need a separate federal EPA 608 card solely because a system uses an A2L refrigerant, though employers, local building codes, or equipment manufacturers may require dedicated A2L safety training.",
+          "Under ASHRAE Standard 34, the 'A' indicates lower toxicity, '2' indicates lower flammability, and 'L' indicates a lower burning velocity (10 cm/s or less). Compared to A3 hydrocarbons (like R-290 propane), A2L refrigerants are harder to ignite and burn much more slowly, yet they still require ignition-source control.",
+        ],
+      },
+      {
+        heading: "A2L cylinder, hose, and recovery equipment rules",
+        paragraphs: [
+          "Field safety and updated EPA 608 exam questions emphasize recognizing A2L-rated hardware before connecting gauges or starting recovery.",
+        ],
+        bullets: [
+          "Left-hand (LH) threads: A2L disposable and refillable cylinders use left-hand CGA connections with a notched nut so they cannot be accidentally threaded onto standard A1 fittings without an approved adapter.",
+          "Red color band: DOT-compliant A2L cylinders and recovery tanks carry a red stripe or band around the shoulder indicating flammability.",
+          "A2L-rated recovery machines and vacuum pumps: Use spark-free (brushless/sealed-switch) recovery units and vacuum pumps explicitly rated for A2L refrigerants.",
+          "No pressure relief valve tampering: A2L cylinders use pressure relief valves (not fusible plugs alone) to vent safely under over-pressure conditions.",
+          "Purge with dry nitrogen before brazing and never use open flames for leak detection on A2L circuits.",
+        ],
+        callout: "Never recover an A2L refrigerant (such as R-32 or R-454B) into a recovery cylinder or machine that is only rated for A1 non-flammable refrigerants, and never mix R-410A with R-454B or R-32 in the same recovery tank.",
+      },
+      {
+        heading: "R-454B vs. R-32 vs. R-410A quick comparison",
+        paragraphs: [
+          "The EPA AIM Act Technology Transitions rule set a 700 GWP limit for most new residential and light-commercial air-conditioning and heat-pump systems beginning January 1, 2025, accelerating the shift from R-410A (GWP ~2,088) to R-454B and R-32.",
+        ],
+        bullets: [
+          "R-410A (A1, HFC blend, GWP ~2,088): Non-flammable; still serviced in existing systems, but phased out for most new U.S. residential AC/HP manufacturing.",
+          "R-454B (A2L, 68.9% R-32 / 31.1% R-1234yf, GWP ~466): Zeotropic blend with slight glide (~1.5°C / 2.7°F); must be charged as a liquid to avoid fractionation.",
+          "R-32 (A2L, single-component HFC, GWP ~675): Pure compound with zero temperature glide; can be charged as liquid or vapor, though manufacturers often specify liquid charging for speed.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Do I have to retake the EPA 608 exam for A2L refrigerants?", answer: "No. EPA Section 608 certification does not expire and remains valid for servicing A2L HFC/HFO equipment. However, completing an A2L safety course is strongly recommended and often required by employers." },
+      { question: "Why do A2L cylinders have left-hand threads?", answer: "Left-hand threads and notched fittings act as a physical safety interlock to prevent technicians from mistakenly connecting a mildly flammable A2L cylinder to standard A1-only equipment." },
+      { question: "Can R-454B be topped off if a system leaks?", answer: "R-454B is a zeotropic blend with low glide, so minor top-offs may be permitted by the OEM, but always charge R-454B as a liquid and follow the equipment manufacturer's guidance after large leaks." },
+    ],
+    sources: ["updates", "topics", "aimAct", "service"],
+    showQuestionSamples: true,
+    questionSection: "core",
+  },
+  cheatSheet: {
+    path: "/epa-608-cheat-sheet",
+    updated: "2026-12-22",
+    eyebrow: "Last-minute exam reference",
+    title: "EPA 608 Cheat Sheet (2026): Numbers, Vacuum & Rules",
+    description: "One-page EPA 608 cheat sheet for 2026: 70% passing score, required evacuation levels (0/10/15 in. Hg, 25/29 mm Hg), leak repair rates (10%/20%/30%), and Core rules.",
+    intro: "Most missed EPA Section 608 questions come down to mixing up numeric thresholds across Type I, Type II, and Type III. Use this condensed 2026 cheat sheet to review the exact evacuation levels, leak-repair triggers, recovery percentages, and Core regulations right before test day.",
+    quickFacts: [
+      { label: "Passing score", value: "70% per section (18/25)" },
+      { label: "Leak trigger", value: "50+ lb charge" },
+      { label: "Certification", value: "Never expires" },
+    ],
+    practiceLinks: [
+      { href: "/epa-608-universal-practice-test", label: "Take 100-question Universal mock" },
+      { href: "/epa-608-flashcards", label: "Drill key numbers with flashcards" },
+    ],
+    sections: [
+      {
+        heading: "Exam structure & passing thresholds",
+        bullets: [
+          "4 sections: Core (required for all) + Type I (small appliances ≤ 5 lb), Type II (high-pressure), Type III (low-pressure chillers).",
+          "Closed-book proctored exam: 25 questions per section; Universal = 100 questions total.",
+          "Minimum passing score: 70% in Core and 70% in each Type section you want to earn (18 of 25 correct per section).",
+          "Sales restriction: Only Section 608 (or Section 609 for MVAC) certified technicians may buy regulated refrigerants, except exempt small cans (≤ 2 lb) of MVAC substitute with self-sealing valves.",
+        ],
+      },
+      {
+        heading: "Required evacuation levels (40 CFR § 82.156)",
+        bullets: [
+          "Type I (Small appliances, ≤ 5 lb, self-contained equipment manufactured after Nov 15, 1993): 90% recovery if compressor operates; 80% if compressor does not operate (or 4 in. Hg vacuum).",
+          "Type II — HCFC-22 / high-pressure (< 200 lb charge, after Nov 15, 1993): 0 in. Hg for non-major repair; 10 in. Hg for major repair or disposal.",
+          "Type II — HCFC-22 / high-pressure (≥ 200 lb charge, after Nov 15, 1993): 15 in. Hg vacuum.",
+          "Type II — Very-high-pressure (e.g., R-13, R-503): 0 psig.",
+          "Type III — Low-pressure chillers (e.g., R-11, R-123): 25 mm Hg absolute (equipment made on/after Nov 15, 1993) or 25 in. Hg (before Nov 15, 1993). Pressurize to no more than 10 psig with controlled nitrogen/hot water during leak checks.",
+        ],
+        callout: "Always check two qualifiers before picking a vacuum number on the exam: (1) whether the recovery equipment was manufactured before or after November 15, 1993, and (2) whether the charge is below or at/above 200 lb.",
+      },
+      {
+        heading: "Leak repair thresholds (50+ lb appliances)",
+        bullets: [
+          "Commercial refrigeration: 20% annual leak rate trigger.",
+          "Industrial process refrigeration (IPR): 30% annual leak rate trigger.",
+          "Comfort cooling & other covered appliances: 10% annual leak rate trigger.",
+          "Repair deadline: 30 days after discovering an exceedance (or 120 days if an industrial process shutdown is required).",
+          "Verification tests: Must pass both an initial verification test and a follow-up verification test within 10 days of successful initial repair.",
+          "Chronic leaker reporting: Appliances leaking 125% or more of full charge in a calendar year must be reported to EPA by March 1 of the following year.",
+        ],
+      },
+      {
+        heading: "Safety, cylinders & Three Rs quick hits",
+        bullets: [
+          "Recover = remove refrigerant in any condition and store in an external container without testing or processing.",
+          "Recycle = clean refrigerant for reuse by oil separation and single/multiple passes through filter-driers (same owner only).",
+          "Reclaim = reprocess to AHRI 700 purity standard (verified by chemical analysis) before resale to a different owner.",
+          "DOT recovery cylinders: Grey body with yellow top; hydrostatic test every 5 years; never fill above 80% liquid capacity by weight.",
+          "Pressure testing: Use dry nitrogen with a pressure regulator and relief valve — NEVER oxygen or compressed air.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Can I bring a cheat sheet into the EPA 608 exam?", answer: "No. Closed-book proctored EPA 608 exams (Core, Type II, Type III, Universal) do not allow notes or cheat sheets. Some Type I open-book exams allow reference materials, so verify with your EPA-approved certifying organization." },
+      { question: "What is the fastest way to memorize evacuation levels?", answer: "Group them by equipment class: small appliances (80%/90%), high-pressure under 200 lb (0 or 10 in. Hg), high-pressure 200+ lb (15 in. Hg), very high-pressure (0 psig), and low-pressure chillers (25 mm Hg absolute)." },
+      { question: "What score do I need on each section of the EPA 608 test?", answer: "You must score at least 70% on Core plus 70% on each Type section you take (at least 18 correct answers out of 25 per section)." },
+    ],
+    sources: ["evacuation", "leakRepair", "recovery", "certification"],
+    showQuestionSamples: true,
+    questionSection: "core",
+  },
+  datesAndFines: {
+    path: "/epa-608-important-dates-and-fines",
+    updated: "2026-12-22",
+    eyebrow: "Core regulations timeline",
+    title: "EPA 608 Important Dates, Phaseout Timeline & Fines",
+    description: "Memorize every key EPA Section 608 date, Montreal Protocol milestone, CFC/R-22 phaseout deadline, AIM Act 2025-2026 rule, and Clean Air Act fine for the Core exam.",
+    intro: "EPA 608 Core exams routinely test regulatory milestones—from the 1987 Montreal Protocol and 1992 venting prohibition to the 2020 R-22 production ban and Clean Air Act penalties. This chronological timeline puts every exam-relevant date and enforcement rule in one place.",
+    quickFacts: [
+      { label: "Venting ban", value: "July 1, 1992 (CFC/HCFC)" },
+      { label: "Tech cert date", value: "Nov 14, 1994" },
+      { label: "Whistleblower award", value: "Up to $10,000" },
+    ],
+    practiceLinks: [
+      { href: "/epa-608-core-practice-test", label: "Practice Core regulation questions" },
+      { href: "/epa-608-cheat-sheet", label: "Open the full 2026 EPA 608 Cheat Sheet" },
+    ],
+    sections: [
+      {
+        heading: "Chronological EPA 608 & refrigerant dates to memorize",
+        bullets: [
+          "1987 — Montreal Protocol signed: International treaty to phase out ozone-depleting substances (CFCs and HCFCs).",
+          "1990 — Clean Air Act Amendments (Title VI, Section 608): Authorized EPA to regulate stationary refrigerant recovery, certification, and venting.",
+          "July 1, 1992 — CFC and HCFC venting prohibition took effect: Knowingly venting CFCs or HCFCs during service or disposal became illegal.",
+          "November 15, 1993 — Recovery equipment certification cutoff: Equipment manufactured on/after this date must be EPA-certified and meet stricter evacuation levels.",
+          "November 14, 1994 — Mandatory technician certification date: Technicians servicing covered stationary equipment must hold EPA Section 608 certification.",
+          "November 15, 1995 — Substitute refrigerant venting prohibition: Extended the venting ban to HFC and other non-exempt substitute refrigerants.",
+          "December 31, 1995 — CFC production & import ban: Ended new production and import of CFCs (such as R-11 and R-12) in the United States.",
+          "January 1, 2010 — R-22 / HCFC-142b ban in new equipment: Prohibited manufacturing or importing new appliances pre-charged with R-22.",
+          "January 1, 2020 — R-22 production & import phaseout complete: Only recovered, recycled, or reclaimed R-22 may be used to service existing equipment.",
+          "January 1, 2025 — AIM Act Technology Transitions (700 GWP cap): Transitioned most new residential and light-commercial AC/heat-pump systems away from R-410A toward low-GWP A2L refrigerants like R-32 and R-454B.",
+        ],
+      },
+      {
+        heading: "Clean Air Act fines, penalties & whistleblower awards",
+        paragraphs: [
+          "Violating Section 608—such as intentionally venting regulated refrigerant, failing to recover refrigerant before disposal, or falsifying leak-repair records—carries severe civil and criminal penalties under the Clean Air Act.",
+        ],
+        bullets: [
+          "Daily civil penalties: EPA adjusts statutory civil penalties annually for inflation (older study manuals cite $44,539 per day per violation; current inflation-adjusted Clean Air Act civil maximums exceed $50,000+ per day per violation).",
+          "Technician consequences: Violators can lose EPA Section 608 certification, be required to appear in federal court, and face civil fines or criminal prosecution for knowing violations.",
+          "Whistleblower bounty: The Clean Air Act authorizes EPA to pay an award of up to $10,000 to individuals who provide information leading to a criminal conviction or civil penalty for illegal venting.",
+          "Recordkeeping: Technicians and owners must maintain recovery/disposal records (for appliances 5–50 lb) and leak-inspection/repair records (for 50+ lb systems) for at least 3 years.",
+        ],
+        callout: "Exam tip: When an older-style multiple-choice question asks about the statutory whistleblower award, the classic Clean Air Act figure is up to $10,000. For daily fines, remember that fines apply per day, per violation, and are indexed for inflation.",
+      },
+    ],
+    faqs: [
+      { question: "What is the most tested date on the EPA 608 Core exam?", answer: "November 15, 1993 (recovery equipment certification cutoff) and July 1, 1992 (CFC/HCFC venting prohibition) appear frequently across Core and Type II/III questions." },
+      { question: "Is R-22 illegal to use in existing air conditioners?", answer: "No. New production and import of R-22 ended on January 1, 2020, but existing systems may still be serviced using recovered, recycled, or reclaimed R-22." },
+      { question: "How long must EPA 608 service and disposal records be kept?", answer: "Covered leak-repair, inspection, and disposal records generally must be retained for at least 3 years under 40 CFR Part 82, Subpart F." },
+    ],
+    sources: ["certification", "updates", "recordkeeping", "aimAct"],
+    showQuestionSamples: true,
+    questionSection: "core",
   },
 };
