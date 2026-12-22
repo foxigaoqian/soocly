@@ -71,6 +71,14 @@ export const officialSources = {
     label: "U.S. EPA AIM Act HFC phasedown & technology transitions",
     url: "https://www.epa.gov/climate-hfcs-reduction/aim-act",
   },
+  mvac609: {
+    label: "U.S. EPA Section 609 MVAC Technician Training & Certification",
+    url: "https://www.epa.gov/mvac/section-609-technician-training-and-certification-programs",
+  },
+  osha10: {
+    label: "U.S. OSHA Outreach Training Program (10-Hour & 30-Hour)",
+    url: "https://www.osha.gov/training/outreach",
+  },
 } as const;
 
 export type ResourceSection = {
@@ -729,5 +737,104 @@ export const resourcePages: Record<string, ResourcePageConfig> = {
     sources: ["certification", "updates", "recordkeeping", "aimAct"],
     showQuestionSamples: true,
     questionSection: "core",
+  },
+  epa608Vs609: {
+    path: "/epa-608-vs-609",
+    updated: "2026-12-22",
+    eyebrow: "Certification comparison",
+    title: "EPA 608 vs. EPA 609: Differences & Which Card You Need",
+    description: "Compare EPA Section 608 (stationary HVAC) vs. EPA Section 609 (automotive MVAC): exam format, passing score (70% vs 84%), refrigerant purchase rights, and overlap.",
+    intro: "New HVAC and automotive technicians often confuse EPA Section 608 and Section 609. Both fall under Title VI of the Clean Air Act, both never expire, and both regulate refrigerant handling—but one does not replace the other.",
+    quickFacts: [
+      { label: "EPA 608", value: "Stationary HVAC (70% pass)" },
+      { label: "EPA 609", value: "Motor vehicles / MVAC (84% pass)" },
+      { label: "Overlap", value: "Separate cards required" },
+    ],
+    practiceLinks: [
+      { href: "/epa-609-practice-test", label: "Take free EPA 609 (MVAC) practice test" },
+      { href: "/epa-608-universal-practice-test", label: "Take free EPA 608 Universal practice test" },
+    ],
+    sections: [
+      {
+        heading: "Side-by-side comparison: EPA 608 vs. EPA 609",
+        bullets: [
+          "Equipment covered: Section 608 covers stationary refrigeration & A/C (residential split systems, commercial walk-ins, chillers, small appliances). Section 609 covers motor vehicle air conditioners (MVACs) serviced for compensation.",
+          "Regulation: Section 608 is 40 CFR Part 82, Subpart F. Section 609 is 40 CFR Part 82, Subpart B.",
+          "Passing score: Section 608 requires 70% (18/25) per section on a proctored closed-book exam (except some open-book Type I exams). Section 609 typically requires 84% (21/25) via EPA-approved online/open-book programs.",
+          "Refrigerant purchase rights: Section 608 Universal lets you buy regulated stationary refrigerants (and R-134a in containers > 2 lb in many contexts, though automotive MVAC servicing still requires 609). Section 609 allows buying MVAC refrigerants (such as R-134a and R-1234yf) for automotive service.",
+          "Expiration: Neither EPA 608 nor EPA 609 expires.",
+        ],
+        callout: "Working on both shop/building HVAC and fleet vehicles or heavy equipment cabs? You need both cards: EPA 608 for stationary systems and EPA 609 for MVAC systems.",
+      },
+      {
+        heading: "What about MVAC-like appliances (tractors, excavators, buses)?",
+        paragraphs: [
+          "Off-road agricultural and construction equipment cabs (MVAC-like appliances) occupy a narrow middle ground under EPA rules: technicians servicing MVAC-like appliances can hold either Section 609 certification OR Section 608 Type II/Universal certification, depending on the equipment charge and recovery unit used. Passenger cars and highway trucks strictly require Section 609.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "Can I buy R-134a or R-1234yf with an EPA 608 Universal card?", answer: "EPA sales restrictions allow Section 608 certified technicians to purchase regulated refrigerants, but you still cannot legally service motor vehicle air conditioning (MVAC) systems for pay without Section 609 certification." },
+      { question: "Which exam is harder, EPA 608 or EPA 609?", answer: "EPA 608 Universal is significantly broader and harder: it is a 100-question closed-book proctored exam across 4 sections, whereas EPA 609 is a focused 25-question automotive MVAC exam often completed online." },
+      { question: "Does either EPA 608 or EPA 609 ever expire?", answer: "No. Both federal EPA certifications are valid for life once earned from an EPA-approved certifying organization." },
+    ],
+    sources: ["certification", "sales", "mvac609"],
+    showQuestionSamples: false,
+  },
+  osha10Guide: {
+    path: "/osha-10-practice-guide",
+    updated: "2026-12-22",
+    eyebrow: "Workplace safety certification",
+    title: "OSHA 10-Hour Study Guide: Focus Four, HazCom & Rules (2026)",
+    description: "Free OSHA 10-Hour Construction & General Industry study guide for 2026. Review Focus Four hazards (6 ft / 4 ft fall thresholds), 16-section SDS, PPE, and exam passing rules.",
+    intro: "The OSHA 10-Hour Outreach Training card is one of the most requested entry-level credentials across U.S. construction, HVAC installation, electrical, and manufacturing jobsites. Use this concise 2026 study guide to master the Focus Four hazards, fall-protection heights, and Hazard Communication (GHS) standards before your final assessment.",
+    quickFacts: [
+      { label: "Passing score", value: "70% minimum (3 attempts)" },
+      { label: "Fall trigger", value: "6 ft Construction / 4 ft General" },
+      { label: "Daily cap", value: "Max 7.5 hours/day training" },
+    ],
+    practiceLinks: [
+      { href: "/", label: "Also prepping for HVAC? Try EPA 608 Practice Test" },
+      { href: "/epa-609-practice-test", label: "Automotive tech? Try EPA 609 (MVAC) Test" },
+    ],
+    sections: [
+      {
+        heading: "OSHA Focus Four hazards (Construction)",
+        paragraphs: [
+          "The Focus Four represent the leading causes of fatalities on U.S. construction sites and make up the heaviest portion of the OSHA 10-Hour Construction curriculum.",
+        ],
+        bullets: [
+          "Falls (29 CFR 1926 Subpart M): Fall protection is required at 6 feet in construction (4 feet in general industry, 10 feet on scaffolds). Guardrails, safety nets, or personal fall arrest systems (PFAS) are the primary controls.",
+          "Electrocution: Maintain safe clearance from overhead power lines (at least 10 feet for lines up to 50 kV), use GFCIs on temporary power, and follow Lockout/Tagout (LOTO) procedures.",
+          "Struck-By: Wear ANSI-rated hard hats and high-visibility vests around cranes, forklifts, falling tools, and roadway traffic; never stand under a suspended load.",
+          "Caught-In or Caught-Between: Trenching/excavations 5 feet or deeper require a protective system (sloping, shoring, or trench box) unless in stable rock; keep spoil piles at least 2 feet back from the trench edge.",
+        ],
+        callout: "High-yield exam numbers: 4 ft (General Industry fall), 6 ft (Construction fall), 10 ft (Scaffold fall & 50 kV power line clearance), 5 ft (Trench protection required), and 2 ft (Spoil pile setback).",
+      },
+      {
+        heading: "Hazard Communication (HazCom / GHS) & PPE",
+        bullets: [
+          "Safety Data Sheets (SDS): Standardized 16-section format must be readily accessible to workers for every hazardous chemical on site.",
+          "Hierarchy of Controls (most to least effective): Elimination → Substitution → Engineering Controls → Administrative Controls → PPE (last line of defense).",
+          "Employer PPE duty: Employers must pay for most required PPE (hard hats, safety glasses, fall harnesses, hearing protection), with narrow exceptions such as everyday non-specialty safety-toe footwear.",
+          "Worker rights under the OSH Act: Right to a safe workplace, right to review injury/illness logs (OSHA 300), right to request an OSHA inspection, and protection from retaliation (Section 11(c) whistleblower rights).",
+        ],
+      },
+      {
+        heading: "OSHA 10 vs. OSHA 30 & DOL card rules",
+        bullets: [
+          "OSHA 10-Hour: Designed for entry-level workers; takes at least 2 days (OSHA caps training at 7.5 hours per day).",
+          "OSHA 30-Hour: Designed for foremen, supervisors, and safety leads with deeper safety management modules.",
+          "Expiration: Federal DOL OSHA 10 cards do not expire, though specific states/cities (such as New York City SST or Nevada) or employers may require refresher training every 5 years.",
+        ],
+      },
+    ],
+    faqs: [
+      { question: "What is the passing score for OSHA 10?", answer: "OSHA-authorized online providers require at least 70% on topic quizzes and the final exam, typically allowing up to 3 attempts." },
+      { question: "At what height is fall protection required in construction vs. general industry?", answer: "OSHA requires fall protection at 6 feet in construction (29 CFR 1926.501), 4 feet in general industry (29 CFR 1910.28), and 10 feet on scaffolds." },
+      { question: "Can I finish the OSHA 10 course in one day?", answer: "No. OSHA Outreach Training rules limit student instruction to a maximum of 7.5 hours per day, so a 10-hour course requires at least 2 calendar days." },
+    ],
+    sources: ["osha10"],
+    showQuestionSamples: false,
   },
 };

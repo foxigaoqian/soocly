@@ -16,11 +16,11 @@ export function SiteHeader() {
           <span><strong>SOOCLY</strong><small>PREP</small></span>
         </Link>
         <nav aria-label="Primary navigation">
-          <Link href="/">Practice test</Link>
+          <Link href="/">EPA 608</Link>
+          <Link href="/epa-609-practice-test">EPA 609</Link>
+          <Link href="/osha-10-practice-guide">OSHA 10</Link>
+          <Link href="/epa-608-cheat-sheet">Cheat sheet</Link>
           <Link href="/epa-608-study-guide">Study guide</Link>
-          <Link href="/epa-608-test-questions-and-answers">Q&amp;A</Link>
-          <Link href="/editorial-policy">Question standards</Link>
-          <Link href="/about">About</Link>
         </nav>
         <div className="header-actions">
           <a

@@ -17,6 +17,9 @@ export function SiteFooter() {
           <Link href="/epa-608-cheat-sheet">2026 Cheat sheet</Link>
           <Link href="/epa-608-a2l-refrigerants">A2L refrigerants (R-32 / R-454B)</Link>
           <Link href="/epa-608-important-dates-and-fines">Important dates &amp; fines</Link>
+          <Link href="/epa-609-practice-test">EPA 609 (MVAC) practice test</Link>
+          <Link href="/epa-608-vs-609">EPA 608 vs. 609</Link>
+          <Link href="/osha-10-practice-guide">OSHA 10 study guide</Link>
           <Link href="/epa-608-exam-passing-score">Passing score</Link>
           <Link href="/epa-608-certification-online">Online exam guide</Link>
           <Link href="/epa-608-recovery-requirements">Recovery requirements</Link>
